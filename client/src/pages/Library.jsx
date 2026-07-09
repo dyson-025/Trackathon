@@ -1,51 +1,42 @@
-import React, { useEffect, useState } from "react";
-import { Plus } from "lucide-react";
-import { useNavigate} from "react-router-dom";
-import AppShell from "../components/AppShell";
-import PlaylistCard from "../components/PlaylistCard";
+import { useEffect, useState, useCallback } from "react";
+import { ListMusic, Plus } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import AppShell from "../components/layout/AppShell";
+import PlaylistCard from "../components/playlist/PlaylistCard";
 import api from "../api/axios";
-import CreatePlaylistModal from "../components/CreatePlaylistModal";
-import ConfirmModal from "../components/ConfirmModal";
+import CreatePlaylistModal from "../components/modals/CreatePlaylistModal";
+import ConfirmModal from "../components/modals/ConfirmModal";
 import useDeletePlaylist from "../hooks/useDeletePlaylist";
 import useResyncPlaylist from "../hooks/useResyncPlaylist";
-import Loader from "../components/Loader";
-import EmptyState from "../components/EmptyState";
-import { ListMusic } from "lucide-react";
 import useImportPlaylist from "../hooks/useImportPlaylist";
+import Loader from "../components/common/Loader";
+import EmptyState from "../components/common/EmptyState";
 
 export default function Library() {
   const [playlists, setPlaylists] = useState([]);
   const [loading, setLoading] = useState(true);
+
   const navigate = useNavigate();
 
-  const fetchPlaylists = async () => {
+  const fetchPlaylists = useCallback(async () => {
     try {
       setLoading(true);
-
       const res = await api.get("/playlists");
-
-      setPlaylists(res.data.playlists);
+      setPlaylists(res.data.playlists || []);
     } catch (err) {
-      console.error(err);
+      console.error("[Library] Fetch Playlists Error:", err?.message || err);
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchPlaylists();
   }, []);
 
-  const { deleting, showDeleteModal, handleDelete, confirmDelete, closeModal } =
-    useDeletePlaylist(fetchPlaylists);
-  
   const {
     syncing,
     showResyncModal,
     handleResync,
     confirmResync,
     closeModal: closeResyncModal,
-  } = useResyncPlaylist(fetchPlaylists);
+  } = useResyncPlaylist(useCallback(() => fetchPlaylists(), [fetchPlaylists]));
 
   const {
     importing,
@@ -53,9 +44,23 @@ export default function Library() {
     openModal,
     closeModal: closeImportModal,
     handleImport,
-  } = useImportPlaylist(fetchPlaylists, "/library");
+  } = useImportPlaylist(
+    useCallback(() => fetchPlaylists(), [fetchPlaylists]),
+    "/library",
+  );
 
+  const { deleting, showDeleteModal, handleDelete, confirmDelete, closeModal } =
+    useDeletePlaylist(useCallback(() => fetchPlaylists(), [fetchPlaylists]));
 
+  useEffect(() => {
+    const initFetch = async () => {
+      await fetchPlaylists();
+    };
+    initFetch();
+  }, [fetchPlaylists]);
+
+  const hasPlaylists = playlists.length > 0;
+  const playlistCount = playlists.length;
 
   if (loading) {
     return (
@@ -70,18 +75,19 @@ export default function Library() {
   return (
     <AppShell title="My Library">
       <div className="max-w-6xl mx-auto px-4 py-6">
-        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-bold">My Library</h1>
 
-            <p className="text-neutral-400 mt-2">
-              {playlists.length} playlists in your learning collection
+            <p className="text-neutral-400 mt-2 text-sm">
+              {playlistCount} {playlistCount === 1 ? "playlist" : "playlists"}{" "}
+              in your learning collection
             </p>
           </div>
 
           <button
-            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#BA3C3C] to-[#E04D4D] font-medium hover:opacity-90 transition"
+            type="button"
+            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#BA3C3C] to-[#E04D4D] font-medium hover:opacity-90 active:scale-[0.99] transition outline-none focus-visible:ring-2 focus-visible:ring-red-500/30"
             onClick={openModal}
           >
             <Plus className="w-5 h-5" />
@@ -89,8 +95,7 @@ export default function Library() {
           </button>
         </div>
 
-        {/* Playlist Grid */}
-        {playlists.length === 0 ? (
+        {!hasPlaylists ? (
           <EmptyState
             icon={ListMusic}
             title="Your Library is Empty"

@@ -1,36 +1,35 @@
+const SPINNER_SIZES = {
+  sm: "h-8 w-8",
+  md: "h-12 w-12",
+  lg: "h-16 w-16",
+};
+
 export default function Loader({
   text = "Loading...",
   subtitle = "Please wait...",
   fullscreen = false,
   size = "md",
 }) {
-  const spinnerSize = {
-    sm: "w-8 h-8",
-    md: "w-12 h-12",
-    lg: "w-16 h-16",
-  };
+  const spinnerClass = SPINNER_SIZES[size] ?? SPINNER_SIZES.md;
 
   return (
     <div
+      role="status"
+      aria-live="polite"
       className={`flex flex-col items-center justify-center ${
         fullscreen ? "min-h-screen bg-[#030005]" : "h-[70vh]"
       }`}
     >
-      {/* Spinner */}
-      <div className={`relative ${spinnerSize[size]}`}>
-        {/* Outer ring */}
+      <div className={`relative ${spinnerClass}`}>
         <div className="absolute inset-0 rounded-full border-2 border-neutral-800" />
 
-        {/* Animated ring */}
-        <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-red-500 border-r-red-500 animate-spin" />
+        <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-r-red-500 border-t-red-500" />
 
-        {/* Center glow */}
         <div className="absolute inset-3 rounded-full bg-red-500/15 blur-sm" />
       </div>
 
-      {/* Text */}
       <div className="mt-6 text-center">
-        <h2 className="text-sm md:text-base font-semibold text-white">
+        <h2 className="text-sm font-semibold text-white md:text-base">
           {text}
         </h2>
 

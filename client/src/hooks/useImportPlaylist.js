@@ -22,22 +22,24 @@ export default function useImportPlaylist(onImported, navigateTo = "/library") {
       setImporting(true);
 
       await api.post("/playlists/sync", {
-        playlistUrl,
+        playlistUrl: playlistUrl.trim(),
       });
 
       toast.success("Playlist imported successfully!");
 
-      if (onImported) {
-        await onImported();
-      }
+      await onImported?.();
 
       setShowModal(false);
 
-      navigate(navigateTo);
-    } catch (err) {
-      console.error(err);
+      if (navigateTo) {
+        navigate(navigateTo);
+      }
+    } catch (error) {
+      console.error("[Import Playlist]", error.message);
 
-      toast.error(err.response?.data?.message || "Failed to import playlist.");
+      toast.error(
+        error.response?.data?.message || "Failed to import playlist.",
+      );
     } finally {
       setImporting(false);
     }

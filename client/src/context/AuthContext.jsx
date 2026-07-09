@@ -1,9 +1,9 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
-export function AuthProvider({ children }) {
-  const [token, setToken] = useState(localStorage.getItem("token") || null);
+export default function AuthProvider({ children }) {
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
 
   const login = (jwtToken) => {
     localStorage.setItem("token", jwtToken);
@@ -15,20 +15,27 @@ export function AuthProvider({ children }) {
     setToken(null);
   };
 
-  return (
-    <AuthContext.Provider
-      value={{
-        token,
-        login,
-        logout,
-        isAuthenticated: !!token,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({
+      token,
+      login,
+      logout,
+      isAuthenticated: !!token,
+    }),
+    [token],
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
+// Keep the ESLint ignore rule here to keep the dev environment quiet
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
-  return useContext(AuthContext);
+  const context = useContext(AuthContext);
+
+  if (!context) {
+    throw new Error("useAuth must be used inside AuthProvider");
+  }
+
+  return context;
 }

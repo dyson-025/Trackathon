@@ -13,7 +13,19 @@ export default function SettingsItem({
 
   return (
     <div
+      role={isClickable ? "button" : undefined}
+      tabIndex={isClickable ? 0 : undefined}
       onClick={isClickable ? onClick : undefined}
+      onKeyDown={
+        isClickable
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
       className={`flex items-center justify-between p-4 transition-colors ${
         isClickable ? "cursor-pointer hover:bg-zinc-900/40" : ""
       } ${isPlaceholder ? "bg-zinc-900/10 opacity-75" : ""}`}
@@ -41,7 +53,7 @@ export default function SettingsItem({
             {subtitle}
           </p>
           {isPlaceholder && (
-            <span className="mt-2 inline-flex text-[9px] uppercase tracking-wider font-bold bg-amber-500/10 text-amber-400 px-1.5 py-0.5 rounded">
+            <span className="mt-2 inline-flex rounded bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-400">
               Coming Soon
             </span>
           )}
@@ -50,7 +62,7 @@ export default function SettingsItem({
 
       <div className="flex items-center gap-3 shrink-0">
         {right}
-        {isClickable && !right && (
+        {isClickable && right == null && (
           <ChevronRight
             className={`w-4 h-4 ${danger ? "text-red-500/40" : "text-zinc-600"}`}
           />

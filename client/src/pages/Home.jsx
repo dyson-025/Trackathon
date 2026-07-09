@@ -1,3 +1,4 @@
+import { useMemo, memo } from "react";
 import {
   ListMusic,
   LineChart,
@@ -5,14 +6,11 @@ import {
   Target,
   ArrowRight,
 } from "lucide-react";
-
-import BackgroundGlow from "../components/BackgroundGlow";
-
+import BackgroundGlow from "../components/common/BackgroundGlow";
 import { Link } from "react-router-dom";
-
 import { useAuth } from "../context/AuthContext";
 
-const FeatureCard = ({ icon: Icon, title, description, showBorder }) => (
+const FeatureCard = memo(({ icon: Icon, title, description, showBorder }) => (
   <div
     className={`flex flex-col items-center text-center px-6 relative group ${
       showBorder
@@ -20,7 +18,7 @@ const FeatureCard = ({ icon: Icon, title, description, showBorder }) => (
         : ""
     }`}
   >
-    <div className="w-12 h-12 rounded-xl bg-neutral-950 border border-neutral-900 flex items-center justify-center text-[#E04D4D] mb-4 shadow-md group-hover:border-red-500/20 transition-colors">
+    <div className="w-12 h-12 rounded-xl bg-neutral-950 border border-neutral-900 flex items-center justify-center text-[#E04D4D] mb-4 shadow-md group-hover:border-red-500/20 transition-colors duration-200">
       <Icon className="w-5 h-5" strokeWidth={1.5} />
     </div>
     <h3 className="text-sm sm:text-base font-semibold text-neutral-200 mb-2 tracking-wide">
@@ -30,36 +28,41 @@ const FeatureCard = ({ icon: Icon, title, description, showBorder }) => (
       {description}
     </p>
   </div>
-);
+));
 
-const FEATURES = [
-  {
-    icon: ListMusic,
-    title: "Track Playlists",
-    description: "Add and organize your YouTube playlists in one place.",
-  },
-  {
-    icon: LineChart,
-    title: "Monitor Progress",
-    description: "See how far you've come and what's left to watch.",
-  },
-  {
-    icon: FileText,
-    title: "Take Notes",
-    description: "Capture key learnings and important takeaways.",
-  },
-  {
-    icon: Target,
-    title: "Stay Consistent",
-    description: "Build the habit. Stay focused. Achieve your goals.",
-  },
-];
+FeatureCard.displayName = "FeatureCard";
 
 export default function TrackathonHero() {
   const { isAuthenticated } = useAuth();
-  
+
+  const FEATURES = useMemo(
+    () => [
+      {
+        icon: ListMusic,
+        title: "Track Playlists",
+        description: "Add and organize your YouTube playlists in one place.",
+      },
+      {
+        icon: LineChart,
+        title: "Monitor Progress",
+        description: "See how far you've come and what's left to watch.",
+      },
+      {
+        icon: FileText,
+        title: "Take Notes",
+        description: "Capture key learnings and important takeaways.",
+      },
+      {
+        icon: Target,
+        title: "Stay Consistent",
+        description: "Build the habit. Stay focused. Achieve your goals.",
+      },
+    ],
+    [],
+  );
+
   return (
-    <div className="relative min-h-screen bg-[#030005] text-white overflow-hidden font-sans antialiased flex flex-col justify-center items-center select-none">
+    <section className="relative min-h-screen bg-[#030005] text-white overflow-hidden font-sans antialiased flex flex-col justify-center items-center select-none">
       <BackgroundGlow />
 
       <main className="relative z-10 max-w-5xl mx-auto px-6 py-10 text-center flex flex-col items-center">
@@ -84,11 +87,16 @@ export default function TrackathonHero() {
 
         <Link
           to={isAuthenticated ? "/dashboard" : "/signup"}
-          className="group flex items-center gap-2.5 bg-gradient-to-r from-[#BA3C3C] to-[#E04D4D] border border-red-400/20 px-8 py-3 rounded-xl font-bold text-sm sm:text-base text-white shadow-[0_4px_25px_rgba(224,77,77,0.25)] hover:shadow-[0_4px_35px_rgba(224,77,77,0.45)] hover:brightness-110 transition-all duration-300 transform active:scale-[0.98]"
+          aria-label={
+            isAuthenticated
+              ? "Go to dashboard"
+              : "Create an account to get started"
+          }
+          className="group flex items-center gap-2.5 bg-gradient-to-r from-[#BA3C3C] to-[#E04D4D] border border-red-400/20 px-8 py-3 rounded-xl font-bold text-sm sm:text-base text-white shadow-[0_4px_25px_rgba(224,77,77,0.25)] hover:shadow-[0_4px_35px_rgba(224,77,77,0.45)] hover:brightness-110 active:scale-[0.98] transition-[shadow,filter,transform] duration-300"
         >
-          Get Started
+          {isAuthenticated ? "Go to Dashboard" : "Get Started"}
           <ArrowRight
-            className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform"
+            className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300"
             strokeWidth={2.5}
           />
         </Link>
@@ -105,6 +113,6 @@ export default function TrackathonHero() {
           ))}
         </div>
       </main>
-    </div>
+    </section>
   );
 }

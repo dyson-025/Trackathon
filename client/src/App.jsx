@@ -1,66 +1,60 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+
 import Home from "./pages/Home";
 import AuthPage from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
-import ProtectedRoute from "./components/ProtectedRoute";
+import Library from "./pages/Library";
 import PlaylistDetails from "./pages/PlaylistDetails";
 import PlaylistPlayer from "./pages/PlaylistPlayer";
-import Library from "./pages/Library";
 import Settings from "./pages/Settings";
+
+import ProtectedRoute from "./components/common/ProtectedRoute";
+
+const PROTECTED_ROUTES = [
+  {
+    path: "/dashboard",
+    element: <Dashboard />,
+  },
+  {
+    path: "/library",
+    element: <Library />,
+  },
+  {
+    path: "/settings",
+    element: <Settings />,
+  },
+  {
+    path: "/playlist/:id",
+    element: <PlaylistDetails />,
+  },
+  {
+    path: "/playlist/:playlistId/video/:videoId",
+    element: <PlaylistPlayer />,
+  },
+];
 
 export default function App() {
   return (
     <Router>
       <Routes>
-        {/* Landing/Hero Page */}
         <Route path="/" element={<Home />} />
-
-        {/* Auth Page */}
         <Route path="/login" element={<AuthPage />} />
         <Route path="/signup" element={<AuthPage />} />
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/playlist/:id"
-          element={
-            <ProtectedRoute>
-              <PlaylistDetails />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/playlist/:playlistId/video/:videoId"
-          element={
-            <ProtectedRoute>
-              <PlaylistPlayer />
-            </ProtectedRoute>
-          }
-        />
 
-        <Route
-          path="/library"
-          element={
-            <ProtectedRoute>
-              <Library />
-            </ProtectedRoute>
-          }
-        />
+        {PROTECTED_ROUTES.map(({ path, element }) => (
+          <Route
+            key={path}
+            path={path}
+            element={<ProtectedRoute>{element}</ProtectedRoute>}
+          />
+        ))}
 
-        <Route
-          path="/settings"
-          element={
-            <ProtectedRoute>
-              <Settings />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
   );

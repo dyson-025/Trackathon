@@ -27,11 +27,17 @@ exports.updateVideoStatus = async (req, res) => {
     const wasCompleted = video.completed;
     video.completed = completed;
 
-    if (!wasCompleted && completed) {
-      await updateDailyActivity(req.user.id, video.durationInSeconds);
-    }
+    if (completed) {
+      video.progressPercent = 100;
+      video.watchedSeconds = video.durationInSeconds || 0;
 
-    video.progressPercent = completed ? 100 : 0;
+      if (!wasCompleted) {
+        await updateDailyActivity(req.user.id, video.durationInSeconds);
+      }
+    } else {
+      video.progressPercent = 0;
+      video.watchedSeconds = 0;
+    }
     await video.save();
 
     const now = new Date(); // Reusable Date instance

@@ -13,31 +13,32 @@ export default function useResyncPlaylist(onResynced) {
   };
 
   const confirmResync = async () => {
+    if (!selectedPlaylist) return;
+
     try {
       setSyncing(true);
 
       const res = await api.post(`/playlists/${selectedPlaylist}/resync`);
 
-      if (onResynced) {
-        await onResynced(selectedPlaylist);
-      }
+      await onResynced?.(selectedPlaylist);
 
-      const added = res.data.addedVideos;
+      const { addedVideos } = res.data;
 
-      if (added === 0) {
+      if (addedVideos === 0) {
         toast.success("Playlist is already up to date.");
-      } else if (added === 1) {
+      } else if (addedVideos === 1) {
         toast.success("1 new video added.");
       } else {
-        toast.success(`${added} new videos added.`);
+        toast.success(`${addedVideos} new videos added.`);
       }
 
-      setShowResyncModal(false);
-      setSelectedPlaylist(null);
-    } catch (err) {
-      console.error(err);
+      closeModal();
+    } catch (error) {
+      console.error("[Resync Playlist]", error.message);
 
-      toast.error(err.response?.data?.message || "Failed to resync playlist.");
+      toast.error(
+        error.response?.data?.message ?? "Failed to resync playlist.",
+      );
     } finally {
       setSyncing(false);
     }

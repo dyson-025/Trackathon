@@ -1,5 +1,5 @@
 import { useState } from "react";
-import BackgroundGlow from "./BackgroundGlow";
+import BackgroundGlow from "../common/BackgroundGlow";
 import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
 
@@ -32,7 +32,6 @@ export default function PlayerShell({
           mx-auto
           flex
           flex-col
-
           min-h-screen
           lg:h-full
         "
@@ -40,16 +39,14 @@ export default function PlayerShell({
         <TopBar
           title={title}
           showBack={showBack}
-          onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          onMenuClick={() => setIsSidebarOpen((prev) => !prev)}
         />
 
         <div
           className="
             flex-1
-
             overflow-visible
             lg:overflow-hidden
-
             min-h-0
           "
         >

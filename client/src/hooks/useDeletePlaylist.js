@@ -12,22 +12,28 @@ export default function useDeletePlaylist(onDeleted) {
     setShowDeleteModal(true);
   };
 
+  const closeModal = () => {
+    if (deleting) return;
+    setShowDeleteModal(false);
+    setSelectedPlaylist(null);
+  };
+
   const confirmDelete = async () => {
+    if (!selectedPlaylist) return;
+
     try {
       setDeleting(true);
-
       await api.delete(`/playlists/${selectedPlaylist}`);
-
-      if (onDeleted) {
-        await onDeleted(selectedPlaylist);
-      }
+      await onDeleted?.(selectedPlaylist);
 
       setShowDeleteModal(false);
       setSelectedPlaylist(null);
-    } catch (err) {
-      console.error(err);
-
-      toast.error(err.response?.data?.message || "Failed to delete playlist.");
+      toast.success("Playlist deleted successfully.");
+    } catch (error) {
+      console.error("[Delete Playlist]", error.message);
+      toast.error(
+        error.response?.data?.message ?? "Failed to delete playlist.",
+      );
     } finally {
       setDeleting(false);
     }
@@ -36,13 +42,8 @@ export default function useDeletePlaylist(onDeleted) {
   return {
     deleting,
     showDeleteModal,
-    handleDelete,
+    handleDelete, 
     confirmDelete,
-    closeModal: () => {
-      if (deleting) return;
-
-      setShowDeleteModal(false);
-      setSelectedPlaylist(null);
-    },
+    closeModal,
   };
 }

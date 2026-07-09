@@ -1,12 +1,20 @@
 {
-  "name": "client",
+  "name": "trackathon-client",
   "private": true,
   "version": "0.0.0",
+  "description": "Distraction-free YouTube playlist tracker built with React and Tailwind CSS.",
+  "author": "Aditya Aryan",
+  "license": "MIT",
   "type": "module",
+
+  "engines": {
+    "node": ">=20"
+  },
+
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings=0",
     "preview": "vite preview"
   },
   "dependencies": {

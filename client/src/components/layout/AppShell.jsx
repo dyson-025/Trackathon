@@ -1,5 +1,6 @@
 import { useState } from "react";
-import BackgroundGlow from "./BackgroundGlow";
+
+import BackgroundGlow from "../common/BackgroundGlow";
 import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
 
@@ -7,16 +8,17 @@ export default function AppShell({ children, title, showBack = true }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#030005] text-white relative overflow-hidden">
+    <div className="relative min-h-screen overflow-hidden bg-[#030005] text-white">
       <BackgroundGlow />
 
       <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
 
-      <main className="relative z-10 min-h-screen max-w-[1600px] mx-auto">
+      {/* Main application layout */}
+      <main className="relative z-10 mx-auto min-h-screen max-w-[1600px]">
         <TopBar
           title={title}
           showBack={showBack}
-          onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          onMenuClick={() => setIsSidebarOpen((prev) => !prev)}
         />
 
         {children}
