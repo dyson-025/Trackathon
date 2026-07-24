@@ -142,7 +142,8 @@ export default function Settings() {
   return (
     <AppShell title="Settings">
       <div className="max-w-5xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-8">
-        <aside className="w-full md:w-60 shrink-0 flex flex-col gap-1">
+        {/* Sidebar Navigation */}
+        <aside className="w-full md:w-60 shrink-0 flex flex-col gap-1.5">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -151,16 +152,22 @@ export default function Settings() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-left ${
+                className={`group relative flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 text-left border ${
                   isActive
                     ? tab.isDanger
-                      ? "bg-red-500/10 text-red-400 border border-red-500/20"
-                      : "bg-zinc-800 text-zinc-100 border border-zinc-700/50"
-                    : "text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-200"
+                      ? "bg-red-950/40 border-red-600/40 text-red-400"
+                      : "bg-[#BA3C3C]/15 border-[#BA3C3C]/30 text-red-400"
+                    : "border-transparent text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-200"
                 }`}
               >
                 <Icon
-                  className={`w-4 h-4 ${isActive ? "" : "text-zinc-500"}`}
+                  className={`w-4 h-4 transition-colors duration-200 ${
+                    isActive
+                      ? tab.isDanger
+                        ? "text-red-500"
+                        : "text-red-400"
+                      : "text-zinc-500 group-hover:text-zinc-300"
+                  }`}
                 />
                 {tab.label}
               </button>
@@ -168,9 +175,11 @@ export default function Settings() {
           })}
         </aside>
 
+        {/* Main Content Area */}
         <main className="flex-1 space-y-8">
           {activeTab === "account" && (
             <>
+              {/* Profile Section */}
               <SettingsSection
                 title="Profile Information"
                 description="Update your account name and email settings."
@@ -190,7 +199,7 @@ export default function Settings() {
                         autoComplete="name"
                         value={profile.name}
                         onChange={handleProfileChange}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-700 transition-colors"
+                        className="w-full bg-zinc-950 border border-zinc-800/80 focus:border-[#BA3C3C] focus:ring-1 focus:ring-[#BA3C3C]/30 rounded-xl px-3.5 py-2 text-sm text-zinc-100 focus:outline-none transition-all"
                         required
                       />
                     </div>
@@ -204,7 +213,7 @@ export default function Settings() {
                         autoComplete="email"
                         value={profile.email}
                         onChange={handleProfileChange}
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-700 transition-colors"
+                        className="w-full bg-zinc-950 border border-zinc-800/80 focus:border-[#BA3C3C] focus:ring-1 focus:ring-[#BA3C3C]/30 rounded-xl px-3.5 py-2 text-sm text-zinc-100 focus:outline-none transition-all"
                         required
                       />
                     </div>
@@ -214,17 +223,20 @@ export default function Settings() {
                     <button
                       type="submit"
                       disabled={profileSaving}
-                      className="bg-zinc-100 hover:bg-white disabled:opacity-60 disabled:cursor-not-allowed text-zinc-950 text-xs font-medium px-4 py-2 rounded-lg transition-colors shadow-sm flex items-center gap-2"
+                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#BA3C3C] to-[#E04D4D] text-xs font-semibold text-white hover:opacity-90 transition outline-none focus-visible:ring-2 focus-visible:ring-red-400 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
                     >
                       {profileSaving && (
-                        <div className="w-3.5 h-3.5 border-2 border-zinc-900 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       )}
-                      {profileSaving ? "Saving..." : "Save Profile"}
+                      <span>
+                        {profileSaving ? "Saving..." : "Save Profile"}
+                      </span>
                     </button>
                   </div>
                 </form>
               </SettingsSection>
 
+              {/* Password Section */}
               <SettingsSection
                 title="Change Password"
                 description="Change your security credentials to secure your session."
@@ -245,7 +257,7 @@ export default function Settings() {
                         value={security.currentPassword}
                         onChange={handleSecurityChange}
                         placeholder="••••••••"
-                        className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-700 transition-colors"
+                        className="w-full bg-zinc-950 border border-zinc-800/80 focus:border-[#BA3C3C] focus:ring-1 focus:ring-[#BA3C3C]/30 rounded-xl px-3.5 py-2 text-sm text-zinc-100 focus:outline-none transition-all"
                       />
                     </div>
 
@@ -260,8 +272,7 @@ export default function Settings() {
                           autoComplete="new-password"
                           value={security.newPassword}
                           onChange={handleSecurityChange}
-                          placeholder="Minimum 8 characters"
-                          className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-700 transition-colors"
+                          className="w-full bg-zinc-950 border border-zinc-800/80 focus:border-[#BA3C3C] focus:ring-1 focus:ring-[#BA3C3C]/30 rounded-xl px-3.5 py-2 text-sm text-zinc-100 focus:outline-none transition-all"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -275,7 +286,7 @@ export default function Settings() {
                           value={security.confirmPassword}
                           onChange={handleSecurityChange}
                           placeholder="Re-enter password"
-                          className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-700 transition-colors"
+                          className="w-full bg-zinc-950 border border-zinc-800/80 focus:border-[#BA3C3C] focus:ring-1 focus:ring-[#BA3C3C]/30 rounded-xl px-3.5 py-2 text-sm text-zinc-100 focus:outline-none transition-all"
                         />
                       </div>
                     </div>
@@ -285,12 +296,14 @@ export default function Settings() {
                     <button
                       type="submit"
                       disabled={passwordSaving}
-                      className="bg-zinc-100 hover:bg-white disabled:opacity-60 disabled:cursor-not-allowed text-zinc-950 text-xs font-medium px-4 py-2 rounded-lg transition-colors shadow-sm flex items-center gap-2"
+                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#BA3C3C] to-[#E04D4D] text-xs font-semibold text-white hover:opacity-90 transition outline-none focus-visible:ring-2 focus-visible:ring-red-400 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
                     >
                       {passwordSaving && (
-                        <div className="w-3.5 h-3.5 border-2 border-zinc-900 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       )}
-                      {passwordSaving ? "Updating..." : "Update Password"}
+                      <span>
+                        {passwordSaving ? "Updating..." : "Update Password"}
+                      </span>
                     </button>
                   </div>
                 </form>
@@ -308,11 +321,11 @@ export default function Settings() {
                 title="Theme Mode"
                 subtitle="System theme preferences"
                 right={
-                  <div className="flex bg-zinc-950 p-1 rounded-lg border border-zinc-800 text-xs">
-                    <span className="bg-zinc-800 text-zinc-200 px-3 py-1 rounded-md font-medium">
+                  <div className="flex bg-zinc-950 p-1 rounded-xl border border-zinc-800 text-xs">
+                    <span className="bg-[#BA3C3C]/20 border border-[#BA3C3C]/30 text-red-400 px-3 py-1 rounded-lg font-medium">
                       Dark
                     </span>
-                    <span className="text-zinc-600 px-3 py-1 opacity-50 cursor-not-allowed">
+                    <span className="text-zinc-600 px-3 py-1 opacity-50 cursor-not-allowed font-medium">
                       Light
                     </span>
                   </div>
@@ -335,7 +348,7 @@ export default function Settings() {
                     <span className="font-mono text-xs text-zinc-400">
                       v1.0.0
                     </span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-md">
+                    <span className="text-[10px] uppercase font-bold tracking-wider bg-[#BA3C3C]/20 border border-[#BA3C3C]/30 text-red-400 px-2 py-0.5 rounded-lg">
                       Latest
                     </span>
                   </div>

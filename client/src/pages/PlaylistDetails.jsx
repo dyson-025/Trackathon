@@ -5,6 +5,7 @@ import AppShell from "../components/layout/AppShell";
 import NotesModal from "../components/modals/NotesModal";
 import Loader from "../components/common/Loader";
 import VideoRow from "../components/playlist/VideoRow.jsx";
+import { saveRecentPlaylist } from "../utils/recentNavigation";
 
 export default function PlaylistDetails() {
   const { id } = useParams();
@@ -36,6 +37,13 @@ export default function PlaylistDetails() {
     };
     init();
   }, [fetchPlaylist]);
+
+  useEffect(() => {
+    if (!playlist) return;
+
+    saveRecentPlaylist(playlist);
+  }, [playlist]);
+  
 
   const openVideo = useCallback(
     (videoId) => {

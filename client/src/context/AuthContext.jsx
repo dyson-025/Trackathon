@@ -12,6 +12,8 @@ export default function AuthProvider({ children }) {
 
   const logout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("trackathon_recent_playlist");
+    localStorage.removeItem("trackathon_recent_player");
     setToken(null);
   };
 

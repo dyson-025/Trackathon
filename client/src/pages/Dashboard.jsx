@@ -67,7 +67,7 @@ export default function Dashboard() {
     init();
   }, [fetchData]);
 
-  // 3. Register custom action hooks using wrapped callbacks to preserve memoization boundaries
+  //Register custom action hooks using wrapped callbacks to preserve memoization boundaries
   const { deleting, showDeleteModal, handleDelete, confirmDelete, closeModal } =
     useDeletePlaylist(useCallback(() => fetchData(), [fetchData]));
 
@@ -208,11 +208,11 @@ export default function Dashboard() {
 
               {continueData ? (
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <div className="w-full sm:w-44 aspect-video rounded-xl overflow-hidden shrink-0">
+                  <div className="w-full sm:w-44 aspect-video rounded-xl overflow-hidden shrink-0 bg-neutral-900">
                     <img
                       src={continueData.video.thumbnailUrl}
                       alt={continueData.video.title}
-                      className="w-full h-full object-full"
+                      className="w-full h-full object-cover"
                     />
                   </div>
 

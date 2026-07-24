@@ -11,45 +11,19 @@ export default function PlayerShell({
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div
-      className="
-        min-h-screen
-        lg:fixed lg:inset-0
-        bg-[#030005]
-        text-white
-        lg:overflow-hidden
-      "
-    >
+    <div className="relative min-h-screen overflow-hidden bg-[#030005] text-white">
       <BackgroundGlow />
 
       <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
 
-      <main
-        className="
-          relative z-10
-          w-full
-          max-w-[1600px]
-          mx-auto
-          flex
-          flex-col
-          min-h-screen
-          lg:h-full
-        "
-      >
+      <main className="relative z-10 mx-auto min-h-screen max-w-[1600px] flex flex-col">
         <TopBar
           title={title}
           showBack={showBack}
           onMenuClick={() => setIsSidebarOpen((prev) => !prev)}
         />
 
-        <div
-          className="
-            flex-1
-            overflow-visible
-            lg:overflow-hidden
-            min-h-0
-          "
-        >
+        <div className="flex-1 flex flex-col min-h-0 w-full">
           {children}
         </div>
       </main>

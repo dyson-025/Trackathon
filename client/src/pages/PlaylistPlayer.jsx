@@ -7,6 +7,10 @@ import Loader from "../components/common/Loader";
 import VideoPlayer from "../components/playlist/VideoPlayer";
 import PlayerInfoCard from "../components/playlist/PlayerInfoCard";
 import QueueVideoCard from "../components/playlist/QueueVideoCard";
+import {
+  saveRecentPlayer,
+  saveRecentPlaylist,
+} from "../utils/recentNavigation";
 
 export default function PlaylistPlayer() {
   const { playlistId, videoId } = useParams();
@@ -28,6 +32,13 @@ export default function PlaylistPlayer() {
   const currentVideo = useMemo(() => {
     return videos.find((video) => video._id === videoId) || videos[0];
   }, [videos, videoId]);
+
+  useEffect(() => {
+    if (!playlist || !currentVideo) return;
+
+    saveRecentPlaylist(playlist);
+    saveRecentPlayer(playlist._id, currentVideo);
+  }, [playlist, currentVideo]);
 
   const currentIndex = useMemo(() => {
     return videos.findIndex((v) => v._id === currentVideo?._id);
@@ -131,28 +142,33 @@ export default function PlaylistPlayer() {
 
   return (
     <PlayerShell showBack title={currentVideo?.title || "Now Playing"}>
-      <div className="w-full max-w-[1440px] mx-auto h-full flex flex-col min-h-0 font-sans">
-        <div className="flex flex-col lg:flex-row gap-5 px-4 md:px-6 pb-6 flex-1 min-h-0">
-          {/* LEFT: PLAYER & INFO */}
-          <div className="flex-1 min-w-0 lg:overflow-y-auto lg:pr-2 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.08)_transparent]">
-            <div className="space-y-4 pb-4">
+      {/* Full width wrapper, centered via mx-auto, items-center ensures exact middle alignment */}
+      <div className="w-full max-w-[1500px] mx-auto flex-1 flex flex-col items-center px-3 sm:px-6 pb-6 min-h-0 font-sans">
+        <div className="flex flex-col lg:flex-row gap-6 w-full flex-1 min-h-0 justify-center">
+          {/* LEFT COLUMN: Video Player & Info */}
+          <div className="w-full flex-1 min-w-0 flex flex-col space-y-4 lg:overflow-y-auto lg:pr-2">
+            <div className="w-full aspect-video rounded-xl overflow-hidden bg-black shrink-0">
               <VideoPlayer
                 videoId={currentVideo?.ytVideoId}
                 startTime={startTime}
                 onPlayerReady={handlePlayerReady}
               />
-              {currentVideo && (
+            </div>
+
+            {currentVideo && (
+              <div className="w-full">
                 <PlayerInfoCard
                   currentVideo={currentVideo}
                   currentIndex={currentIndex}
                   totalVideos={videos.length}
                   onNotesClick={handleNotesOpen}
                 />
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
-          <aside className="w-full lg:w-[380px] xl:w-[420px] shrink-0 border border-neutral-800/80 bg-neutral-950/90 rounded-xl overflow-hidden flex flex-col lg:min-h-0 shadow-xl mb-4 lg:mb-0">
+          {/* RIGHT COLUMN: Queue */}
+          <aside className="w-full lg:w-[380px] xl:w-[420px] shrink-0 border border-neutral-800/80 bg-neutral-950/90 rounded-xl overflow-hidden flex flex-col lg:min-h-0 shadow-xl">
             <div className="px-4 py-3.5 bg-neutral-900/50 border-b border-neutral-800 shrink-0">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold text-neutral-100">
@@ -167,7 +183,7 @@ export default function PlaylistPlayer() {
               </p>
             </div>
 
-            <div className="lg:flex-1 lg:overflow-y-auto p-2 space-y-1.5 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.08)_transparent]">
+            <div className="lg:flex-1 lg:overflow-y-auto p-2 space-y-1.5">
               {videos.map((video, index) => (
                 <QueueVideoCard
                   key={video._id}
