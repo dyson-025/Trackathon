@@ -17,6 +17,42 @@ Trackathon is a full-stack MERN application that transforms ordinary YouTube pla
 
 </p>
 
+## 🎥 Product Tour
+
+<table width="100%">
+<tr>
+<td align="center">
+
+<h3>📚 Learning Workflow</h3>
+
+<img src="assets/learning-workflow-demo.gif" alt="Learning Workflow Demo" width="70%">
+
+</td>
+</tr>
+</table>
+
+<table width="100%">
+<tr>
+
+<td width="50%" align="center">
+
+<h3>🚀 Authentication</h3>
+
+<img src="assets/authentication-demo.gif" alt="Authentication Demo" width="95%">
+
+</td>
+
+<td width="50%" align="center">
+
+<h3>⚙️ Productivity</h3>
+
+<img src="assets/productivity-demo.gif" alt="Productivity Demo" width="95%">
+
+</td>
+
+</tr>
+</table>
+
 </div>
 
 ---
@@ -137,5 +173,268 @@ Whenever new videos are added to the original YouTube playlist, Trackathon can f
 | ![](assets/screenshots/notes.png) | ![](assets/screenshots/settings.png) |
 
 ---
+# 🏗️ System Architecture
 
-> **Built for learners who want more than just a playlist — Trackathon turns YouTube into a structured learning platform.**
+```mermaid
+flowchart TD
+    User([👤 User]) --> FE
+
+    subgraph FE ["🎨 Frontend (React + Vite)"]
+        direction TB
+        F1["Responsive UI"]
+        F2["Authentication"]
+        F3["Dashboard"]
+        F4["Playlist Management"]
+        F5["Learning Workspace"]
+        F6["Settings"]
+    end
+
+    FE <===>|"║ REST API / HTTP ║"| BE
+
+    subgraph BE ["⚙️ Backend (Node.js + Express)"]
+        direction TB
+        B1["JWT Authentication"]
+        B2["Playlist Management"]
+        B3["Progress Tracking"]
+        B4["Video Notes"]
+        B5["YouTube Integration"]
+    end
+
+    BE <---> DB
+    BE <---> YT
+
+    subgraph DB ["🗄️ MongoDB Atlas"]
+        direction TB
+        D1["Users"]
+        D2["Playlists"]
+        D3["Video Progress"]
+        D4["Notes"]
+        D5["Streak & Heatmap"]
+    end
+
+    subgraph YT ["📡 YouTube Data API v3"]
+        direction TB
+        Y1["Playlist Metadata"]
+        Y2["Videos"]
+        Y3["Durations"]
+        Y4["Thumbnails"]
+    end
+
+    %% Custom Styling
+    style User fill:#38bdf8,stroke:#0284c7,color:#fff,stroke-width:2px
+    style FE fill:#1e293b,stroke:#3b82f6,color:#fff,stroke-width:2px
+    style BE fill:#1e293b,stroke:#22c55e,color:#fff,stroke-width:2px
+    style DB fill:#1e293b,stroke:#10b981,color:#fff,stroke-width:2px
+    style YT fill:#1e293b,stroke:#ef4444,color:#fff,stroke-width:2px
+```
+---
+
+## ⚡ Tech Stack
+
+### 🎨 Frontend
+
+- React 19
+- Vite
+- Tailwind CSS v4
+- React Router DOM
+- Axios
+- React YouTube
+- React Hot Toast
+- Lucide React
+
+### ⚙️ Backend
+
+- Node.js
+- Express.js
+- JWT Authentication
+- bcrypt.js
+- REST APIs
+- CORS
+
+### 🗄️ Database
+
+- MongoDB Atlas
+- Mongoose ODM
+
+### 🌐 APIs
+
+- YouTube Data API v3
+
+### 🛠️ Developer Tools
+
+- Git
+- GitHub
+- Postman
+- ESLint
+
+# 📂 Project Structure
+
+```text
+Trackathon
+├── client
+│   ├── public
+│   └── src
+│       ├── api                # Axios API layer
+│       ├── components
+│       │   ├── common
+│       │   ├── layout
+│       │   ├── modals
+│       │   ├── playlist
+│       │   └── settings
+│       ├── context            # Global state management
+│       ├── hooks              # Custom React hooks
+│       ├── pages              # Application pages
+│       ├── utils              # Helper utilities
+│       ├── App.jsx
+│       └── main.jsx
+│
+├── server
+│   ├── config                 # Database configuration
+│   ├── controllers            # Request handlers
+│   ├── middleware             # JWT authentication
+│   ├── models                 # Mongoose schemas
+│   ├── routes                 # REST API routes
+│   ├── services               # Business logic & YouTube API
+│   ├── utils                  # Helper utilities
+│   ├── app.js
+│   └── server.js
+│
+├── assets
+│   ├── screenshots
+│   ├── authentication-demo.gif
+│   ├── learning-workflow-demo.gif
+│   └── productivity-demo.gif
+│
+├── README.md
+└── LICENSE
+```
+# 🚀 Getting Started
+
+Follow these steps to set up Trackathon locally.
+
+## 📋 Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js (v18 or later)
+- npm
+- MongoDB Atlas account
+- YouTube Data API v3 Key
+- Git
+
+---
+
+## 📥 Clone the Repository
+
+```bash
+git clone https://github.com/dyson-025/Trackathon.git
+
+cd Trackathon
+```
+
+---
+
+## 📦 Install Dependencies
+
+### Frontend
+
+```bash
+cd client
+npm install
+```
+
+### Backend
+
+```bash
+cd ../server
+npm install
+```
+
+---
+
+## 🔑 Environment Variables
+
+### Backend (`server/.env`)
+
+```env
+PORT=5000
+
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_jwt_secret
+
+YOUTUBE_API_KEY=your_youtube_api_key
+```
+
+### Frontend (`client/.env`)
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+---
+
+## ▶️ Run the Application
+
+### Start Backend
+
+```bash
+cd server
+npm run dev
+```
+
+### Start Frontend
+
+```bash
+cd client
+npm run dev
+```
+
+---
+
+## 🌍 Open in Browser
+
+```
+http://localhost:5173
+```
+
+The application should now be running locally.
+
+# 🛣️ Roadmap
+
+The following features are planned for future releases:
+
+- [ ] AI-powered playlist summaries
+- [ ] Smart video recommendations
+- [ ] Search videos within imported playlists
+- [ ] Learning analytics dashboard
+- [ ] Playlist categories & tags
+- [ ] Export & import learning progress
+- [ ] Public profile & achievements
+- [ ] Mobile-friendly PWA support
+
+# 🤝 Contributing
+
+Contributions are welcome!
+
+If you'd like to improve Trackathon:
+
+1. Fork the repository
+2. Create a new feature branch
+3. Commit your changes
+4. Push to your branch
+5. Open a Pull Request
+
+Please ensure your code follows the existing project structure and coding style.
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for more information.
+
+# ⭐ Support
+
+If you found this project helpful, consider giving it a ⭐ on GitHub.
+
+It helps others discover the project and motivates future development.
