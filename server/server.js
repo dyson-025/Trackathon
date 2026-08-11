@@ -12,8 +12,6 @@ const settingsRoutes = require("./routes/settingsRoutes");
 const streakRoutes = require("./routes/streakRoutes");
 const videoRoutes = require("./routes/videoRoutes");
 
-connectDB();
-
 const app = express();
 
 app.use(express.json());
@@ -42,6 +40,18 @@ app.use((req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 Trackathon API running on http://localhost:${PORT}`);
-});
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`🚀 Trackathon API running on http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error("❌ MongoDB Connection Failed");
+    console.error(error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
